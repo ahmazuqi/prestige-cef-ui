@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendaftaran ID Card - Prestige Roleplay</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="panel">
+  <header>
+    <img src="assets/logo.png" alt="Logo Prestige Roleplay">
+    <div>
+      <h1 id="judul">Pendaftaran Kartu Identitas</h1>
+      <p>Pemerintah San Andreas, Dinas Kependudukan</p>
+    </div>
+    <button type="button" id="tutup" aria-label="Tutup">&times;</button>
+  </header>
+
+  <form id="form" novalidate>
+    <fieldset class="arsip">
+      <legend>Data terdaftar</legend>
+      <label class="lebar">Nama karakter<input id="nama" readonly></label>
+      <label>Tanggal lahir<input id="lahir" readonly></label>
+      <label>Jenis kelamin<input id="kelamin" readonly></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Data fisik dan pernikahan</legend>
+      <label>Tinggi badan (cm)<input id="tinggi" type="number" inputmode="numeric" min="140" max="210" placeholder="Contoh: 170"></label>
+      <label>Berat badan (kg)<input id="berat" type="number" inputmode="numeric" min="40" max="150" placeholder="Contoh: 65"></label>
+      <label>Status pernikahan
+        <select id="status">
+          <option value="">Pilih status</option>
+          <option value="0">Belum menikah</option>
+          <option value="1">Menikah</option>
+          <option value="2">Cerai hidup</option>
+          <option value="3">Cerai mati</option>
+        </select>
+      </label>
+      <label id="boxPasangan" hidden>Nama pasangan<input id="pasangan" maxlength="24" placeholder="Contoh: Nama_Pasangan" autocomplete="off"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tanda tangan</legend>
+      <div class="lebar">
+        <canvas id="ttd" width="600" height="200" aria-label="Area tanda tangan"></canvas>
+        <div class="bawah">
+          <span>Gores dengan mouse atau jari</span>
+          <button type="button" id="hapus">Hapus</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <label class="setuju"><input type="checkbox" id="setuju"> Data yang saya isi sudah benar.</label>
+    <p id="pesan" role="alert"></p>
+    <button id="kirim">Daftarkan ID card</button>
+  </form>
+
+  <section id="home" hidden>
+    <p id="warga"></p>
+    <div id="menu">
+      <button data-jenis="0">Jual rumah</button>
+      <button data-jenis="1">Jual bisnis</button>
+      <button data-jenis="2">Jual workshop</button>
+      <button data-jenis="3">Jual dealer</button>
+      <button disabled>Bayar pajak<small>Belum tersedia</small></button>
+      <button id="perpanjang">Perpanjang ID card</button>
+    </div>
+    <div id="daftar" hidden></div>
+    <p id="info" role="status"></p>
+    <div id="konfirmasi" hidden>
+      <p id="tanya"></p>
+      <button id="batal">Batal</button>
+      <button id="ya">Ya, lanjutkan</button>
+    </div>
+    <button id="kembali" hidden>Kembali ke menu</button>
+  </section>
+</main>
+<script src="assets/home.js"></script>
+<script src="assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prestige Bank</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main id="app" class="hide">
+  <header>
+    <div><b>Prestige Bank</b><small>San Andreas</small></div>
+    <button id="close" class="btn line">Tutup</button>
+  </header>
+
+  <section id="register" class="hide">
+    <h1>Pendaftaran rekening</h1>
+    <p class="muted">Isi sesuai data karakter kamu saat register atau cek di cmd /stats.</p>
+    <div class="grid">
+      <label>Nama karakter (In Character)<input id="inName" maxlength="24" placeholder="Nama_Karakter" autocomplete="off"></label>
+      <label>Tanggal lahir (In Character)<input id="inBirth" maxlength="10" placeholder="HH/BB/TTTT" autocomplete="off"></label>
+      <div class="label">Jenis kelamin (In Character)
+        <div id="gender" class="seg"><button data-g="L">Laki-laki</button><button data-g="P">Perempuan</button></div>
+      </div>
+    </div>
+    <p class="muted">Nomor rekening dibuat acak oleh server setelah kamu daftar.</p>
+    <div class="label">Tanda tangan (In Character)
+      <div class="sign"><canvas id="sign" width="400" height="100"></canvas><button id="clear" class="btn line">Hapus</button></div>
+    </div>
+    <button id="submit" class="btn main">Daftar rekening</button>
+  </section>
+
+  <section id="home" class="hide">
+    <div class="card">
+      <div><small>Saldo rekening</small><strong id="balance"></strong></div>
+      <div><small>Nomor rekening</small><b data-t="number"></b></div>
+      <div><small>Uang di tangan</small><b id="cash"></b></div>
+    </div>
+    <nav>
+      <button data-tab="detail">Detail akun</button>
+      <button data-tab="deposit">Deposit</button>
+      <button data-tab="transfer">Transfer</button>
+      <button data-tab="withdraw">Tarik tunai</button>
+      <button data-tab="history">Riwayat</button>
+      <button data-tab="changeNumber">Ganti nomor</button>
+    </nav>
+
+    <div id="detail" class="pane">
+      <dl>
+        <dt>Nama pemilik (In Character)</dt><dd data-t="name"></dd>
+        <dt>Nomor rekening</dt><dd data-t="number"></dd>
+        <dt>Tanggal lahir (In Character)</dt><dd data-t="birth"></dd>
+        <dt>Jenis kelamin (In Character)</dt><dd id="genderText"></dd>
+        <dt>Tanda tangan (In Character)</dt><dd><canvas id="signView" width="200" height="50"></canvas></dd>
+      </dl>
+    </div>
+
+    <div id="form" class="pane hide">
+      <h2 id="formTitle"></h2>
+      <label id="toWrap"><span id="toLabel"></span><input id="to" maxlength="10" autocomplete="off"></label>
+      <div id="amountWrap">
+        <label>Jumlah ($)<input id="amount" maxlength="9" autocomplete="off"></label>
+        <div id="quick"><button>100</button><button>500</button><button>1000</button><button>5000</button></div>
+      </div>
+      <button id="go" class="btn main"></button>
+    </div>
+
+    <div id="history" class="pane hide">
+      <table><thead><tr><th>Waktu</th><th>Transaksi</th><th>Jumlah</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+  <div id="msg" role="status"></div>
+</main>
+<script src="assets/script.js"></script>
+</body>
+</html>
